@@ -1,0 +1,94 @@
+- table: 'account'
+  columns:
+    - name: 'id'
+      setup:
+        - type: 'string'
+        - min: 1
+        - max: 10
+        - format: 'uuid'
+        - required: true
+        - unique: true
+      positive_rules:
+        - type: 'required'
+        - type: 'unique'
+        - type: 'in_string_length_range'
+      negative_rules:
+        - type: 'empty'
+          values: '${EMPTY_LIST}'
+        - type: 'duplicate'
+        - type: 'out_of_string_length_range'
+
+    - name: 'name'
+      setup:
+        - type: 'string'
+        - min: 1
+        - max: 50
+        - format: null
+        - required: true
+        - unique: true
+      positive_rules:
+        - type: 'required'
+        - type: 'unique'
+        - type: 'in_string_length_range'
+      negative_rules:
+        - type: 'empty'
+          values: '${EMPTY_LIST}'
+        - type: 'duplicate'
+        - type: 'out_of_string_length_range'
+
+    - name: 'role'
+      setup:
+        - type: 'string'
+        - format: null
+        - required: true
+        - unique: false
+        - values:
+            - admin
+            - student
+            - teacher
+      positive_rules:
+        - type: 'required'
+        - type: 'in_string_length_range'
+      negative_rules:
+        - type: 'empty'
+          values: '${EMPTY_LIST}'
+        - type: 'invalid_values'
+
+    - name: 'age'
+      setup:
+        - type: 'integer'
+        - min: 0
+        - max: 100
+        - format: null
+        - required: true
+        - unique: false
+      positive_rules:
+        - type: 'required'
+        - type: 'valid_data_type'
+        - type: 'in_numeric_range'
+      negative_rules:
+        - type: 'empty'
+          values: '${EMPTY_LIST}'
+        - type: 'invalid_data_type'
+        - type: 'out_of_numeric_range'
+
+    - name: 'date_of_birth'
+      setup:
+        - type: 'datetime'
+        - format: '%d/%m/%Y'
+        - required: true
+        - unique: false
+        - min: '01/01/1900'
+        - max: '${NOW}'
+      positive_rules:
+        - type: 'required'
+        - type: 'valid_data_type'
+        - type: 'valid_format'
+        - type: 'in_datetime_range'
+      negative_rules:
+        - type: 'empty'
+          values: '${EMPTY_LIST}'
+        - type: 'invalid_data_type'
+        - type: 'invalid_format'
+          values: ${INVALID_DATETIME_FORMAT}
+        - type: 'out_of_datetime_range'
