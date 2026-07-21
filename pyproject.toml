@@ -12,4 +12,5 @@ dependencies = [
     "python-calamine>=0.6.2",
     "python-dotenv>=1.2.2",
     "pytz>=2026.2",
+    "pyyaml>=6.0.3",
 ]
