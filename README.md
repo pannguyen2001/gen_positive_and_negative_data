@@ -39,7 +39,7 @@ https://openrouter.ai/chat?room=orc-1784274429-TI3HtkNSXVuvjhHvwRhn
 
 
 Folder strucuture
-
+```
 gen_data_tool/
 ├── requirements.txt
 ├── README.md
@@ -85,3 +85,4 @@ gen_data_tool/
     └── tests/
         ├── unit/
         └── integration/
+```
